@@ -1,0 +1,45 @@
+{% extends "admin/base.html" %}
+
+{% block title %}仪表盘 - 管理后台{% endblock %}
+{% block page_title %}仪表盘{% endblock %}
+
+{% block content %}
+<div class="dashboard-stats">
+    <div class="stat-card">
+        <div class="stat-icon">🏗️</div>
+        <div class="stat-info">
+            <h3>{{ cases_count }}</h3>
+            <p>工程案例</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">🎨</div>
+        <div class="stat-info">
+            <h3>{{ crafts_count }}</h3>
+            <p>工艺品</p>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-actions">
+    <h2>快捷操作</h2>
+    <div class="action-buttons">
+        <a href="/admin/cases" class="action-btn">
+            <span class="icon">🏗️</span>
+            <span>管理工程案例</span>
+        </a>
+        <a href="/admin/crafts" class="action-btn">
+            <span class="icon">🎨</span>
+            <span>管理工艺品</span>
+        </a>
+        <a href="/admin/company" class="action-btn">
+            <span class="icon">🏢</span>
+            <span>编辑公司信息</span>
+        </a>
+        <a href="/" target="_blank" class="action-btn">
+            <span class="icon">🌐</span>
+            <span>访问前台网站</span>
+        </a>
+    </div>
+</div>
+{% endblock %}

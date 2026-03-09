@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{{ craft.name }} - 万艺雕塑{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>{{ craft.name }}</h1>
+        <nav class="breadcrumb">
+            <a href="/">首页</a> &gt; <a href="/crafts">工艺品</a> &gt; <span>{{ craft.name }}</span>
+        </nav>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="detail-content">
+            <div class="detail-image">
+                {% if craft.image_path %}
+                <img src="{{ craft.image_path }}" alt="{{ craft.name }}">
+                {% else %}
+                <div class="placeholder-image large">暂无图片</div>
+                {% endif %}
+            </div>
+            <div class="detail-info">
+                <h2>{{ craft.name }}</h2>
+                <div class="detail-meta">
+                    <span class="price-tag">价格：{{ craft.price if craft.price else "价格面议" }}</span>
+                </div>
+                <div class="detail-description">
+                    <p>{{ craft.description if craft.description else "暂无描述" }}</p>
+                </div>
+                <div class="contact-hint">
+                    <p>如需购买或咨询，请联系我们：{{ company.phone if company else "" }}</p>
+                </div>
+                <a href="/crafts" class="btn btn-outline">返回列表</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

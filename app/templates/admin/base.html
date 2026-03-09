@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}管理后台 - 万艺雕塑{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>万艺雕塑</h2>
+                <span>管理后台</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/admin" class="{% if request.url.path == '/admin' or request.url.path == '/admin/' %}active{% endif %}">
+                    <span class="icon">📊</span> 仪表盘
+                </a>
+                <a href="/admin/cases" class="{% if '/admin/cases' in request.url.path %}active{% endif %}">
+                    <span class="icon">🏗️</span> 工程案例
+                </a>
+                <a href="/admin/crafts" class="{% if '/admin/crafts' in request.url.path %}active{% endif %}">
+                    <span class="icon">🎨</span> 工艺品
+                </a>
+                <a href="/admin/company" class="{% if request.url.path == '/admin/company' %}active{% endif %}">
+                    <span class="icon">🏢</span> 公司信息
+                </a>
+                <a href="/" target="_blank">
+                    <span class="icon">🌐</span> 访问前台
+                </a>
+                <a href="/admin/logout">
+                    <span class="icon">🚪</span> 退出登录
+                </a>
+            </nav>
+        </aside>
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1>{% block page_title %}仪表盘{% endblock %}</h1>
+                <div class="user-info">
+                    欢迎，{{ user.username if user else "管理员" }}
+                </div>
+            </header>
+            <div class="admin-content">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

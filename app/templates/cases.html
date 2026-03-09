@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}工程案例 - 万艺雕塑{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>工程案例</h1>
+        <p>展示我们的雕塑工程作品</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if cases %}
+        <div class="grid grid-3">
+            {% for case in cases %}
+            <div class="card">
+                <div class="card-image">
+                    {% if case.image_path %}
+                    <img src="{{ case.image_path }}" alt="{{ case.title }}">
+                    {% else %}
+                    <div class="placeholder-image">暂无图片</div>
+                    {% endif %}
+                </div>
+                <div class="card-content">
+                    <h3>{{ case.title }}</h3>
+                    <p>{{ case.description[:100] if case.description else "" }}{% if case.description and case.description|length > 100 %}...{% endif %}</p>
+                    <a href="/cases/{{ case.id }}" class="btn btn-small">查看详情</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>暂无案例</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

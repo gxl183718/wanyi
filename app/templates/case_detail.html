@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}{{ case.title }} - 万艺雕塑{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>{{ case.title }}</h1>
+        <nav class="breadcrumb">
+            <a href="/">首页</a> &gt; <a href="/cases">工程案例</a> &gt; <span>{{ case.title }}</span>
+        </nav>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="detail-content">
+            <div class="detail-image">
+                {% if case.image_path %}
+                <img src="{{ case.image_path }}" alt="{{ case.title }}">
+                {% else %}
+                <div class="placeholder-image large">暂无图片</div>
+                {% endif %}
+            </div>
+            <div class="detail-info">
+                <h2>{{ case.title }}</h2>
+                <div class="detail-meta">
+                    <span>发布时间：{{ case.created_at.strftime("%Y-%m-%d") if case.created_at else "" }}</span>
+                </div>
+                <div class="detail-description">
+                    <p>{{ case.description if case.description else "暂无描述" }}</p>
+                </div>
+                <a href="/cases" class="btn btn-outline">返回列表</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

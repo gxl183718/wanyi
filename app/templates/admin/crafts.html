@@ -1,0 +1,86 @@
+{% extends "admin/base.html" %}
+
+{% block title %}工艺品管理 - 管理后台{% endblock %}
+{% block page_title %}工艺品管理{% endblock %}
+
+{% block content %}
+<div class="page-actions">
+    <button class="btn btn-primary" onclick="showAddCraftModal()">添加工艺品</button>
+</div>
+
+<div class="data-table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>图片</th>
+                <th>名称</th>
+                <th>价格</th>
+                <th>描述</th>
+                <th>创建时间</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for craft in crafts %}
+            <tr>
+                <td>{{ craft.id }}</td>
+                <td>
+                    {% if craft.image_path %}
+                    <img src="{{ craft.image_path }}" alt="{{ craft.name }}" class="table-image">
+                    {% else %}
+                    <span class="no-image">无图片</span>
+                    {% endif %}
+                </td>
+                <td>{{ craft.name }}</td>
+                <td>{{ craft.price if craft.price else "价格面议" }}</td>
+                <td>{{ craft.description[:30] if craft.description else "" }}{% if craft.description and craft.description|length > 30 %}...{% endif %}</td>
+                <td>{{ craft.created_at.strftime("%Y-%m-%d %H:%M") if craft.created_at else "" }}</td>
+                <td class="actions">
+                    <button class="btn btn-small" onclick="showEditCraftModal({{ craft.id }}, '{{ craft.name }}', '{{ craft.price if craft.price else '' }}', `{{ craft.description if craft.description else '' }}')">编辑</button>
+                    <form method="post" action="/admin/crafts/delete/{{ craft.id }}" style="display:inline;" onsubmit="return confirm('确定要删除这个工艺品吗？')">
+                        <button type="submit" class="btn btn-small btn-danger">删除</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" class="empty-row">暂无工艺品数据</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div id="craftModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">添加工艺品</h3>
+            <span class="close" onclick="closeCraftModal()">&times;</span>
+        </div>
+        <form id="craftForm" method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="craftName">名称 *</label>
+                <input type="text" id="craftName" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="craftPrice">价格</label>
+                <input type="text" id="craftPrice" name="price" placeholder="如：￥1000 或 价格面议">
+            </div>
+            <div class="form-group">
+                <label for="craftDescription">描述</label>
+                <textarea id="craftDescription" name="description" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="craftImage">图片</label>
+                <input type="file" id="craftImage" name="image" accept="image/*">
+            </div>
+            <input type="hidden" id="craftId" name="craft_id" value="">
+            <div class="form-actions">
+                <button type="button" class="btn" onclick="closeCraftModal()">取消</button>
+                <button type="submit" class="btn btn-primary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

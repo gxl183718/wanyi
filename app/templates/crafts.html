@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}工艺品 - 万艺雕塑{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>工艺品展示</h1>
+        <p>精美工艺品，匠心之作</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if crafts %}
+        <div class="grid grid-4">
+            {% for craft in crafts %}
+            <div class="card card-small">
+                <div class="card-image">
+                    {% if craft.image_path %}
+                    <img src="{{ craft.image_path }}" alt="{{ craft.name }}">
+                    {% else %}
+                    <div class="placeholder-image">暂无图片</div>
+                    {% endif %}
+                </div>
+                <div class="card-content">
+                    <h3>{{ craft.name }}</h3>
+                    <p class="price">{{ craft.price if craft.price else "价格面议" }}</p>
+                    <a href="/crafts/{{ craft.id }}" class="btn btn-small">查看详情</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>暂无工艺品</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

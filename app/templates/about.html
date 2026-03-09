@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}关于我们 - 万艺雕塑{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>关于我们</h1>
+        <p>了解万艺雕塑</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="about-page-content">
+            <div class="about-text">
+                <h2>公司简介</h2>
+                <p>{{ company.description if company else "万艺雕塑是一家专业从事雕塑设计、制作、安装的艺术公司。" }}</p>
+            </div>
+            <div class="contact-info">
+                <h2>联系方式</h2>
+                <div class="contact-item">
+                    <strong>公司名称：</strong>
+                    <span>{{ company.name if company else "万艺雕塑" }}</span>
+                </div>
+                <div class="contact-item">
+                    <strong>地址：</strong>
+                    <span>{{ company.address if company else "" }}</span>
+                </div>
+                <div class="contact-item">
+                    <strong>电话：</strong>
+                    <span>{{ company.phone if company else "" }}</span>
+                </div>
+                <div class="contact-item">
+                    <strong>邮箱：</strong>
+                    <span>{{ company.email if company else "" }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

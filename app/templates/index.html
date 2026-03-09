@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 万艺雕塑{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>万艺雕塑</h1>
+        <p>艺术与工艺的完美结合</p>
+        <a href="/cases" class="btn btn-primary">查看案例</a>
+    </div>
+</section>
+
+<section class="section about-preview">
+    <div class="container">
+        <h2 class="section-title">关于我们</h2>
+        <div class="about-content">
+            <p>{{ company.description if company else "万艺雕塑是一家专业从事雕塑设计、制作、安装的艺术公司。" }}</p>
+            <a href="/about" class="btn btn-outline">了解更多</a>
+        </div>
+    </div>
+</section>
+
+<section class="section cases-section">
+    <div class="container">
+        <h2 class="section-title">工程案例</h2>
+        <div class="grid grid-3">
+            {% for case in cases %}
+            <div class="card">
+                <div class="card-image">
+                    {% if case.image_path %}
+                    <img src="{{ case.image_path }}" alt="{{ case.title }}">
+                    {% else %}
+                    <div class="placeholder-image">暂无图片</div>
+                    {% endif %}
+                </div>
+                <div class="card-content">
+                    <h3>{{ case.title }}</h3>
+                    <p>{{ case.description[:80] if case.description else "" }}{% if case.description and case.description|length > 80 %}...{% endif %}</p>
+                    <a href="/cases/{{ case.id }}" class="btn btn-small">查看详情</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="section-more">
+            <a href="/cases" class="btn btn-outline">查看更多案例</a>
+        </div>
+    </div>
+</section>
+
+<section class="section crafts-section">
+    <div class="container">
+        <h2 class="section-title">工艺品展示</h2>
+        <div class="grid grid-4">
+            {% for craft in crafts %}
+            <div class="card card-small">
+                <div class="card-image">
+                    {% if craft.image_path %}
+                    <img src="{{ craft.image_path }}" alt="{{ craft.name }}">
+                    {% else %}
+                    <div class="placeholder-image">暂无图片</div>
+                    {% endif %}
+                </div>
+                <div class="card-content">
+                    <h3>{{ craft.name }}</h3>
+                    <p class="price">{{ craft.price if craft.price else "价格面议" }}</p>
+                    <a href="/crafts/{{ craft.id }}" class="btn btn-small">查看详情</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="section-more">
+            <a href="/crafts" class="btn btn-outline">查看更多工艺品</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
